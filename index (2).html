@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cuadrante Priostía y Mayordomía 2026-2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F6FA;--card:#FFFFFF;--ink:#221A2B;--soft:#6B6275;--mor:#4B1D5C;--oro:#A87B22;--line:#E4DFEA;--err:#B3261E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17121C;--card:#211A28;--ink:#EEE8F3;--soft:#A99FB4;--mor:#C9A4DA;--oro:#D9AE55;--line:#342A3D;--err:#F2918A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17121C;--card:#211A28;--ink:#EEE8F3;--soft:#A99FB4;--mor:#C9A4DA;--oro:#D9AE55;--line:#342A3D;--err:#F2918A;color-scheme:dark}
+*{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+h1{font:700 2rem/1.1 "Cormorant Garamond",Georgia,serif;color:var(--mor);margin:8px 0 4px}
+.sub{color:var(--soft);margin:0 0 20px}
+.next{border-left:4px solid var(--oro);background:var(--card);padding:16px 18px;border-radius:4px 12px 12px 4px;margin-bottom:24px}
+.next small{color:var(--soft)}
+.next .dia{font:700 2.6rem/1 "Cormorant Garamond",Georgia,serif;color:var(--oro);margin:6px 0}
+.next p{margin:6px 0 0}
+.bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.bar button,.chip{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:20px;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--mor);color:var(--bg);border-color:var(--mor)}
+.bar span{margin-left:auto;color:var(--soft)}
+h2{font:700 1.4rem "Cormorant Garamond",Georgia,serif;color:var(--mor);margin:24px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.fecha{text-align:center;line-height:1.1}
+.fecha b{display:block;font:700 1.6rem "Cormorant Garamond",Georgia,serif}
+.fecha small,.hora{color:var(--soft)}
+.hora{font-size:.9rem}
+.cel{display:inline-block;font-size:.8rem;color:var(--oro);font-weight:600;margin-top:2px}
+.item.hecho .txt{text-decoration:line-through;color:var(--soft)}
+.item.pasado{opacity:.6}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--mor);margin-top:4px}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.nota{background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:12px 14px;color:var(--soft);font-size:.92rem;margin-top:12px}
+#login{max-width:420px;margin:0 auto;padding:48px 16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.box label{display:block;margin-top:10px;font-weight:600}
+.box input[type=text],.box input[type=password],.box input[type=date]{display:block;width:100%;margin-top:4px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.btn{margin-top:14px;font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:8px;background:var(--mor);color:var(--bg);cursor:pointer}
+.btn.alt{background:transparent;color:var(--mor);border:1px solid var(--mor)}
+.err{color:var(--err);min-height:1.4em;margin:10px 0 0}
+.del{font:inherit;font-size:.85rem;margin-top:6px;padding:2px 10px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--soft);cursor:pointer}
+.del.sure{border-color:var(--err);color:var(--err)}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<section id="login">
+<form id="fLogin" class="box">
+<h1>Priostía y Mayordomía</h1>
+<p class="sub">Entra con tu nombre y el código que te dio el administrador.</p>
+<label>Nombre<input type="text" id="nombre" autocomplete="username" required></label>
+<label>Código personal<input type="password" id="clave" autocomplete="current-password" required></label>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" type="submit">Entrar</button>
+</form>
+<p class="sub" id="msgdb">Cargando datos…</p>
+</section>
+
+<main id="app" hidden>
+<h1>Priostía y Mayordomía</h1>
+<p class="sub" id="quien"></p>
+<section class="next" id="next"></section>
+<div class="bar">
+<button id="fPend" aria-pressed="true">Pendientes</button>
+<button id="fTodo" aria-pressed="false">Todo el curso</button>
+<span id="prog"></span>
+<button id="salir">Salir</button>
+</div>
+
+<div id="adm" hidden>
+<div class="bar">
+<button id="bAdd">Añadir tarea</button>
+<button id="bCtas">Cuentas</button>
+</div>
+<div id="borrador" class="box" hidden>
+<p style="margin:0">Tienes cambios sin publicar. Descarga <b>datos.json</b> y sube ese archivo a GitHub para que los vean todos.</p>
+<button class="btn" id="bDesc">Descargar datos.json</button>
+<button class="btn alt" id="bDesch">Descartar cambios</button>
+</div>
+<form id="fAdd" class="box" hidden>
+<label>Fecha<input type="date" id="aF" required></label>
+<label>Horario<input type="text" id="aH" placeholder="19:30–22:00"></label>
+<label>Tarea<input type="text" id="aT" required></label>
+<label>Celebración (opcional)<input type="text" id="aC"></label>
+<button class="btn" type="submit">Guardar tarea</button>
+</form>
+<section id="pCtas" class="box" hidden>
+<h2 style="margin-top:0">Cuentas</h2>
+<form id="fCta">
+<label>Nombre<input type="text" id="cN" required></label>
+<label>Código personal (mínimo 4 caracteres)<input type="text" id="cC" required></label>
+<label><input type="checkbox" id="cA"> Es administrador</label>
+<p class="err" id="cErr" role="alert"></p>
+<button class="btn" type="submit">Crear cuenta</button>
+</form>
+<div id="listaCtas"></div>
+</section>
+</div>
+
+<div id="lista"></div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const sha=async s=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
+const idDe=n=>n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const MES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const DIA=["dom","lun","mar","mié","jue","vie","sáb"];
+const NOTAS={10:"Propuesta: poner a la Virgen de reina ya para los cultos, con el mismo terno en cultos y besamanos. Para el besamanos solo se añadiría el manto grande de salida, faja de general y corona. El domingo, después del besamanos, vuelve a difuntos.",2:"Propuesta: el Cristo se mantiene en el besamanos con la misma túnica del quinario. El siguiente cambio, para viacrucis y salida, será el 16 de marzo. A final de marzo la misa pasa a las 20:00."};
+const DK="priostia:borrador";
+let publicado=null,DATA={cuentas:[],tareas:[]},hechos={},usuario="",rol="",soloPend=true,pend="",pendC="";
+const hoy=new Date();hoy.setHours(0,0,0,0);
+const fd=s=>{const[a,m,d]=s.split("-").map(Number);return new Date(a,m-1,d)};
+const ordenar=()=>DATA.tareas.sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0);
+function guardarHechos(){try{localStorage.setItem("hechos:"+idDe(usuario),JSON.stringify(hechos))}catch(e){}}
+function cambiar(fn){
+  fn();ordenar();
+  try{localStorage.setItem(DK,JSON.stringify(DATA))}catch(e){}
+  $("borrador").hidden=false;pintar();pintarCtas();
+}
+function pintar(){
+  const T=DATA.tareas;
+  const nx=T.find(e=>fd(e.f)>=hoy&&!hechos[e.id]);
+  if(nx){const f=fd(nx.f),n=Math.round((f-hoy)/864e5);
+    $("next").innerHTML=`<small>Próxima tarea · ${n===0?"hoy":n===1?"mañana":"dentro de "+n+" días"}</small><div class="dia">${DIA[f.getDay()]} ${f.getDate()} de ${MES[f.getMonth()].toLowerCase()}</div><div class="hora">${esc(nx.h)}</div><p>${esc(nx.t)}</p>`;
+  }else $("next").innerHTML="<p>No quedan tareas pendientes.</p>";
+  $("prog").textContent=`${T.filter(e=>hechos[e.id]).length} de ${T.length} hechas`;
+  let html="",mesAct=-1;
+  T.forEach(e=>{const f=fd(e.f),pas=f<hoy;
+    if(soloPend&&(hechos[e.id]||pas))return;
+    if(f.getMonth()!==mesAct){if(NOTAS[mesAct]!==undefined&&!soloPend)html+=`<div class="nota">${NOTAS[mesAct]}</div>`;mesAct=f.getMonth();html+=`<h2>${MES[mesAct]} ${f.getFullYear()}</h2>`}
+    const del=rol==="admin"?`<div><button class="del${pend===e.id?" sure":""}" data-del="${esc(e.id)}">${pend===e.id?"Pulsa otra vez para eliminar":"Eliminar"}</button></div>`:"";
+    html+=`<div class="item${hechos[e.id]?" hecho":""}${pas?" pasado":""}"><div class="fecha"><b>${f.getDate()}</b><small>${DIA[f.getDay()]}</small></div><div><div class="txt">${esc(e.t)}</div><div class="hora">${esc(e.h)}</div>${e.c?`<span class="cel">${esc(e.c)}</span>`:""}${del}</div><input type="checkbox" aria-label="Marcar como hecha" data-k="${esc(e.id)}" ${hechos[e.id]?"checked":""}></div>`;
+  });
+  if(NOTAS[mesAct]!==undefined&&!soloPend)html+=`<div class="nota">${NOTAS[mesAct]}</div>`;
+  $("lista").innerHTML=html||`<p class="sub">${T.length?"Todo hecho. Pulsa “Todo el curso” para ver la programación completa.":"Todavía no hay tareas."}</p>`;
+}
+function pintarCtas(){
+  const yo=idDe(usuario);
+  $("listaCtas").innerHTML=DATA.cuentas.map(c=>`<div class="cta"><span>${esc(c.nombre)}${c.rol==="admin"?' <span class="hora">(administrador)</span>':""}</span>${c.id===yo?'<span class="hora">Tú</span>':`<button class="del${pendC===c.id?" sure":""}" data-dc="${esc(c.id)}">${pendC===c.id?"Pulsa otra vez para eliminar":"Eliminar"}</button>`}</div>`).join("");
+}
+function entrar(n,r){
+  usuario=n;rol=r;
+  try{hechos=JSON.parse(localStorage.getItem("hechos:"+idDe(n))||"{}")}catch(e){hechos={}}
+  let b=null;
+  if(r==="admin"){try{b=JSON.parse(localStorage.getItem(DK)||"null")}catch(e){}}
+  DATA=b&&b.tareas&&b.cuentas?b:structuredClone(publicado);
+  try{localStorage.setItem("sesion",JSON.stringify({n,r}))}catch(e){}
+  $("login").hidden=true;$("app").hidden=false;$("adm").hidden=r!=="admin";
+  $("borrador").hidden=!b;
+  $("quien").textContent=r==="admin"?"Administrador · "+n:"Sesión de "+n;
+  pintar();pintarCtas();
+}
+$("fLogin").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const n=$("nombre").value.trim(),id=idDe(n);
+  if(!publicado){$("err").textContent="Los datos no se han cargado. Recarga la página.";return}
+  const x=publicado.cuentas.find(c=>c.id===id);
+  if(!x||x.h!==await sha(id+":"+$("clave").value)){$("err").textContent="Nombre o código incorrectos.";return}
+  $("err").textContent="";$("clave").value="";entrar(x.nombre,x.rol==="admin"?"admin":"miembro");
+});
+$("salir").onclick=()=>{try{localStorage.removeItem("sesion")}catch(e){}usuario="";rol="";$("app").hidden=true;$("login").hidden=false};
+$("fPend").onclick=()=>{soloPend=true;$("fPend").setAttribute("aria-pressed","true");$("fTodo").setAttribute("aria-pressed","false");pintar()};
+$("fTodo").onclick=()=>{soloPend=false;$("fTodo").setAttribute("aria-pressed","true");$("fPend").setAttribute("aria-pressed","false");pintar()};
+$("lista").addEventListener("change",ev=>{const k=ev.target.dataset.k;if(!k)return;if(ev.target.checked)hechos[k]=1;else delete hechos[k];guardarHechos();pintar()});
+$("lista").addEventListener("click",ev=>{
+  const k=ev.target.dataset.del;if(!k||rol!=="admin")return;
+  if(pend!==k){pend=k;pintar();return}
+  pend="";cambiar(()=>{DATA.tareas=DATA.tareas.filter(e=>e.id!==k)});
+});
+$("bAdd").onclick=()=>{$("fAdd").hidden=!$("fAdd").hidden};
+$("bCtas").onclick=()=>{$("pCtas").hidden=!$("pCtas").hidden};
+$("fAdd").addEventListener("submit",ev=>{
+  ev.preventDefault();const f=$("aF").value,t=$("aT").value.trim();if(!f||!t)return;
+  cambiar(()=>{DATA.tareas.push({id:"t"+Date.now(),f,h:$("aH").value.trim()||"Por confirmar",t,c:$("aC").value.trim()})});
+  ev.target.reset();ev.target.hidden=true;soloPend=false;$("fTodo").setAttribute("aria-pressed","true");$("fPend").setAttribute("aria-pressed","false");pintar();
+});
+$("fCta").addEventListener("submit",async ev=>{
+  ev.preventDefault();const n=$("cN").value.trim(),c=$("cC").value,id=idDe(n);
+  if(!id||c.length<4){$("cErr").textContent="Escribe un nombre y un código de al menos 4 caracteres.";return}
+  const h=await sha(id+":"+c),esAdm=$("cA").checked;
+  cambiar(()=>{DATA.cuentas=DATA.cuentas.filter(x=>x.id!==id);const o={id,nombre:n,h};if(esAdm)o.rol="admin";DATA.cuentas.push(o)});
+  ev.target.reset();$("cErr").textContent="";
+});
+$("listaCtas").addEventListener("click",ev=>{
+  const k=ev.target.dataset.dc;if(!k)return;
+  if(pendC!==k){pendC=k;pintarCtas();return}
+  pendC="";cambiar(()=>{DATA.cuentas=DATA.cuentas.filter(x=>x.id!==k)});
+});
+$("bDesc").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(DATA,null,1)],{type:"application/json"}));
+  a.download="datos.json";document.body.appendChild(a);a.click();a.remove();
+};
+$("bDesch").onclick=()=>{try{localStorage.removeItem(DK)}catch(e){}location.reload()};
+(async()=>{
+  try{
+    const r=await fetch("datos.json?t="+Date.now());
+    if(!r.ok)throw new Error(r.status);
+    publicado=await r.json();
+    $("msgdb").textContent="";
+    let s=null;try{s=JSON.parse(localStorage.getItem("sesion")||"null")}catch(e){}
+    const c=s&&publicado.cuentas.find(x=>x.id===idDe(s.n));
+    if(c)entrar(c.nombre,c.rol==="admin"?"admin":"miembro");
+  }catch(e){$("msgdb").textContent="No se pudo cargar datos.json. Abre la página desde GitHub Pages, no como archivo suelto."}
+})();
+</script>
+</body>
+</html>

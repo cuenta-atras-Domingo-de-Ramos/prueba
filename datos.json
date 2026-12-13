@@ -1,0 +1,243 @@
+{
+ "cuentas": [
+  {
+   "id": "administrador",
+   "nombre": "Administrador",
+   "h": "f6570bdad9b286d073f773ecdc75d900b38e269e54ec90f8b16d941dade282c9",
+   "rol": "admin"
+  }
+ ],
+ "tareas": [
+  {
+   "id": "2026-07-21",
+   "f": "2026-07-21",
+   "h": "20:30–22:00",
+   "t": "Retirar la peana de la Virgen para limpiarla en la casa de hermandad",
+   "c": ""
+  },
+  {
+   "id": "2026-08-31",
+   "f": "2026-08-31",
+   "h": "10:00–22:00",
+   "t": "Limpiar capillas y altares, cambio de terno de la Virgen y del Cristo, revisión de las imágenes por los imagineros y devolver la peana a la iglesia",
+   "c": "Inicio de curso"
+  },
+  {
+   "id": "2026-09-25",
+   "f": "2026-09-25",
+   "h": "10:00–19:00",
+   "t": "Preparación de parihuelas, cambio de terno y subida de la Virgen al paso",
+   "c": "Rosario de la Aurora"
+  },
+  {
+   "id": "2026-09-26",
+   "f": "2026-09-26",
+   "h": "10:00–15:00",
+   "t": "Colocación de cera y flor en la parihuela y altar de insignias",
+   "c": "Rosario de la Aurora"
+  },
+  {
+   "id": "2026-09-27",
+   "f": "2026-09-27",
+   "h": "7:30–12:30",
+   "t": "Rosario de la Aurora. Al finalizar, retirada de enseres y parihuela",
+   "c": "Rosario de la Aurora"
+  },
+  {
+   "id": "2026-10-22",
+   "f": "2026-10-22",
+   "h": "19:30–22:00",
+   "t": "Cambio de terno de la Virgen (terno de difuntos)",
+   "c": "Difuntos"
+  },
+  {
+   "id": "2026-11-10",
+   "f": "2026-11-10",
+   "h": "9:00–22:00",
+   "t": "Montaje de la estructura del altar y cambio de terno de la Virgen",
+   "c": "Triduo de la Virgen"
+  },
+  {
+   "id": "2026-11-11",
+   "f": "2026-11-11",
+   "h": "16:00–22:00",
+   "t": "Colocación de candelería, flor y demás elementos",
+   "c": "Triduo de la Virgen"
+  },
+  {
+   "id": "2026-11-12",
+   "f": "2026-11-12",
+   "h": "Misa 19:00",
+   "t": "Asistencia al triduo (días 12 y 13)",
+   "c": "Triduo de la Virgen"
+  },
+  {
+   "id": "2026-11-14",
+   "f": "2026-11-14",
+   "h": "20:30–22:00",
+   "t": "Desmontaje del altar y montaje del besamanos",
+   "c": "Triduo de la Virgen"
+  },
+  {
+   "id": "2026-11-15",
+   "f": "2026-11-15",
+   "h": "20:30–22:00",
+   "t": "Desmontaje del besamanos y la Virgen vuelve al terno de difuntos",
+   "c": "Triduo de la Virgen"
+  },
+  {
+   "id": "2026-12-02",
+   "f": "2026-12-02",
+   "h": "19:30–22:00",
+   "t": "Cambio de terno de la Virgen (terno de Inmaculada)",
+   "c": "Inmaculada Concepción"
+  },
+  {
+   "id": "2027-02-09",
+   "f": "2027-02-09",
+   "h": "19:30–22:00",
+   "t": "Cambio de terno de la Virgen (terno de hebrea)",
+   "c": "Pregón de las Siete Palabras"
+  },
+  {
+   "id": "2027-02-19",
+   "f": "2027-02-19",
+   "h": "10:30–14:00 y 19:30–22:00",
+   "t": "Preparación y Pregón de las Siete Palabras",
+   "c": "Pregón de las Siete Palabras"
+  },
+  {
+   "id": "2027-02-25",
+   "f": "2027-02-25",
+   "h": "19:30–22:00",
+   "t": "Montaje de la estructura del altar de culto para el quinario",
+   "c": "Preparación quinario"
+  },
+  {
+   "id": "2027-02-26",
+   "f": "2027-02-26",
+   "h": "16:00–22:00",
+   "t": "Cambio de túnica del Cristo, subida al altar de culto y colocación de candelería y cera",
+   "c": "Preparación quinario"
+  },
+  {
+   "id": "2027-03-01",
+   "f": "2027-03-01",
+   "h": "16:00–22:00",
+   "t": "Terminación del altar, colocación de flor y demás enseres",
+   "c": "Quinario"
+  },
+  {
+   "id": "2027-03-02",
+   "f": "2027-03-02",
+   "h": "Misa 19:00",
+   "t": "Asistencia al quinario (días 2 al 5)",
+   "c": "Quinario"
+  },
+  {
+   "id": "2027-03-06",
+   "f": "2027-03-06",
+   "h": "20:30–22:00",
+   "t": "Al finalizar la misa, montaje del besamanos",
+   "c": "Quinario"
+  },
+  {
+   "id": "2027-03-07",
+   "f": "2027-03-07",
+   "h": "20:30–22:00",
+   "t": "Función principal, desmontar el besamanos y llevar al Cristo a su capilla",
+   "c": "Quinario"
+  },
+  {
+   "id": "2027-03-12",
+   "f": "2027-03-12",
+   "h": "19:30–22:00",
+   "t": "Cambio de terno de la Virgen para Semana Santa (terno de reina)",
+   "c": "Semana Santa"
+  },
+  {
+   "id": "2027-03-15",
+   "f": "2027-03-15",
+   "h": "10:00–18:30",
+   "t": "Traslado del paso y la parihuela a la iglesia, limpieza y preparación de ambos",
+   "c": "Semana Santa"
+  },
+  {
+   "id": "2027-03-16",
+   "f": "2027-03-16",
+   "h": "10:00–18:30",
+   "t": "Cambio de túnica del Cristo (túnica de salida), subirlo a la parihuela para el viacrucis y adorno floral",
+   "c": "Semana Santa"
+  },
+  {
+   "id": "2027-03-17",
+   "f": "2027-03-17",
+   "h": "19:30",
+   "t": "Viacrucis por el interior de la iglesia, después de misa",
+   "c": "Viacrucis"
+  },
+  {
+   "id": "2027-03-18",
+   "f": "2027-03-18",
+   "h": "16:00–22:00",
+   "t": "Subida del Cristo al paso procesional y colocación de la cruz de salida",
+   "c": "Preparativos salida"
+  },
+  {
+   "id": "2027-03-19",
+   "f": "2027-03-19",
+   "h": "16:00–22:00",
+   "t": "Colocación de flor en el paso y montaje del altar de insignias",
+   "c": "Preparativos salida"
+  },
+  {
+   "id": "2027-03-20",
+   "f": "2027-03-20",
+   "h": "17:00–01:00 (por confirmar)",
+   "t": "Salida procesional",
+   "c": "Salida procesional"
+  },
+  {
+   "id": "2027-03-30",
+   "f": "2027-03-30",
+   "h": "16:00–19:00 y 20:30–22:00",
+   "t": "Cambio del Cristo (túnica de sarga) a su capilla. Desmontaje y traslado del paso procesional",
+   "c": "Cambios de terno"
+  },
+  {
+   "id": "2027-03-31",
+   "f": "2027-03-31",
+   "h": "20:30–22:00",
+   "t": "Cambio de terno de la Virgen (Pascua de Resurrección)",
+   "c": "Cambios de terno"
+  },
+  {
+   "id": "2027-05-20",
+   "f": "2027-05-20",
+   "h": "19:30–22:00",
+   "t": "Cambio de terno de la Virgen (terno de Corpus)",
+   "c": "Cambio de terno"
+  },
+  {
+   "id": "2027-06-04",
+   "f": "2027-06-04",
+   "h": "17:00–18:30 · misa 20:00",
+   "t": "Montaje del triduo",
+   "c": "Triduo Sacramental"
+  },
+  {
+   "id": "2027-06-05",
+   "f": "2027-06-05",
+   "h": "Misa 20:00",
+   "t": "Asistencia al triduo",
+   "c": "Triduo Sacramental"
+  },
+  {
+   "id": "2027-06-06",
+   "f": "2027-06-06",
+   "h": "Misa 13:00 · 14:00",
+   "t": "Asistencia a la misa y desmontaje del triduo",
+   "c": "Triduo Sacramental"
+  }
+ ]
+}
